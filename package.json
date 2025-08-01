@@ -14,12 +14,28 @@
     "@angular/common": "^17.3.0",
     "@angular/compiler": "^17.3.0",
     "@angular/core": "^17.3.0",
+    "@angular/fire": "^17.1.0",
     "@angular/forms": "^17.3.0",
+    "@angular/material": "^17.3.10",
     "@angular/platform-browser": "^17.3.0",
     "@angular/platform-browser-dynamic": "^17.3.0",
     "@angular/router": "^17.3.0",
+    "@aws-amplify/storage": "^6.9.4",
+    "@aws-amplify/ui-angular": "^5.1.3",
+    "@fortawesome/fontawesome-free": "^6.6.0",
+    "@ngx-translate/core": "^15.0.0",
+    "@ngx-translate/http-loader": "^8.0.0",
+    "ag-grid-angular": "^32.3.2",
+    "ag-grid-community": "^32.3.2",
+    "aws-amplify": "^6.15.4",
+    "bootstrap": "^5.3.3",
+    "bootstrap-icons": "^1.11.3",
+    "chart.js": "^4.5.0",
+    "dayjs": "^1.11.13",
+    "ng-angular-popup": "^1.0.0",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
+    "zen-observable-ts": "^1.1.0",
     "zone.js": "~0.14.3"
   },
   "devDependencies": {
@@ -33,6 +49,7 @@
     "karma-coverage": "~2.2.0",
     "karma-jasmine": "~5.1.0",
     "karma-jasmine-html-reporter": "~2.1.0",
+    "prettier": "^3.6.2",
     "typescript": "~5.4.2"
   }
 }

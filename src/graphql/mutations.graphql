@@ -1,0 +1,55 @@
+# this is an auto generated file. This will be overwritten
+
+mutation CreateUserProfile(
+  $input: CreateUserProfileInput!
+  $condition: ModelUserProfileConditionInput
+) {
+  createUserProfile(input: $input, condition: $condition) {
+    id
+    username
+    email
+    firstName
+    lastName
+    birthdate
+    profileImage
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+
+mutation UpdateUserProfile(
+  $input: UpdateUserProfileInput!
+  $condition: ModelUserProfileConditionInput
+) {
+  updateUserProfile(input: $input, condition: $condition) {
+    id
+    username
+    email
+    firstName
+    lastName
+    birthdate
+    profileImage
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+
+mutation DeleteUserProfile(
+  $input: DeleteUserProfileInput!
+  $condition: ModelUserProfileConditionInput
+) {
+  deleteUserProfile(input: $input, condition: $condition) {
+    id
+    username
+    email
+    firstName
+    lastName
+    birthdate
+    profileImage
+    createdAt
+    updatedAt
+    __typename
+  }
+}

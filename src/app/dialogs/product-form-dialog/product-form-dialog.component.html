@@ -1,0 +1,123 @@
+<div class="container-fluid main-container">
+  <div class="row justify-content-center">
+    <div class="col-md-10 col-lg-8" *ngIf="!editDialog">
+      <!-- Header -->
+      <div class="text-center mb-4">
+        <h2 class="h3 mb-3">Add Product</h2>
+        <p class="text-muted">Manage your gallery according to product preferences</p>
+      </div>
+      <!-- Header -->
+
+      <!-- Success Message -->
+      <!--      <div class="alert alert-success" *ngIf="success">-->
+      <!--        {{ success }}-->
+      <!--      </div>-->
+
+      <!--      &lt;!&ndash; Error Message &ndash;&gt;-->
+      <!--      <div class="alert alert-danger" *ngIf="error">-->
+      <!--        {{ error }}-->
+      <!--      </div>-->
+
+      <form [formGroup]="addProductForm">
+
+        <div class="text-center mb-4">
+          <div class="product-image-container">
+            <img
+              [src]="'/assets/default-shirt.jpg'"
+              alt="Product Image"
+              class="product-image mb-3"
+            >
+            <div class="product-image-actions">
+              <input
+                type="file"
+                id="productImage"
+                accept="image/*"
+                class="d-none"
+              >
+              <label for="productImage" class="btn btn-outline-primary btn-sm me-2">
+                Choose Image
+              </label>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm me-2"
+              >
+                <span class="spinner-border spinner-border-sm me-1"></span>
+                <!--                {{ uploading ? 'Uploading...' : 'Upload' }}-->
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-danger btn-sm"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="title" class="form-label">Title</label>
+          <input
+            type="text"
+            id="title"
+            class="form-control"
+            formControlName="title"
+          >
+        </div>
+        <div class="form-group">
+          <label for="price" class="form-label">Price</label>
+          <input
+            type="text"
+            id="price"
+            class="form-control"
+            formControlName="price"
+          >
+        </div>
+        <div class="form-group">
+          <label for="email" class="form-label">Description</label>
+          <input
+            type="text"
+            id="description"
+            class="form-control"
+            formControlName="description"
+          >
+        </div>
+        <div class="form-group">
+          <label for="category" class="form-label">Category</label>
+          <select id="category" name="category" class="form-control"
+                  formControlName="category">
+            <option value="Men's clothing">Men's clothing</option>
+            <option value="Women's men's clothing">Women's clothing</option>
+            <option value="Jewelary">Jewelary</option>
+            <option value="Electronics">Electronics</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="rating" class="form-label">Rating</label>
+          <input
+            type="text"
+            id="rating"
+            class="form-control"
+            formControlName="rating"
+          >
+        </div>
+
+        <div class="form-group mt-3 mb-3">
+          <div class="row">
+            <div class="col-lg-6 col-md-6">
+              <button class="btn btn-warning btn-sm" (click)="cancel()" >Close</button>
+            </div>
+            <div class="col-md-6 col-lg-6">
+              <button
+                class="btn btn-warning btn-sm"
+                type="submit"
+              >
+                Submit
+              </button>
+            </div>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

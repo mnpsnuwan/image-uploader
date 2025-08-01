@@ -1,0 +1,13 @@
+{
+  "resourceName": "s39baa409a",
+  "policyUUID": "9baa409a",
+  "bucketName": "uploader245e869e7bda4aea9f2203772c0c29b3",
+  "storageAccess": "auth",
+  "guestAccess": [],
+  "authAccess": [
+    "CREATE_AND_UPDATE",
+    "READ",
+    "DELETE"
+  ],
+  "groupAccess": {}
+}

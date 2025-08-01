@@ -1,0 +1,39 @@
+# this is an auto generated file. This will be overwritten
+
+query GetUserProfile($id: ID!) {
+  getUserProfile(id: $id) {
+    id
+    username
+    email
+    firstName
+    lastName
+    birthdate
+    profileImage
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+
+query ListUserProfiles(
+  $filter: ModelUserProfileFilterInput
+  $limit: Int
+  $nextToken: String
+) {
+  listUserProfiles(filter: $filter, limit: $limit, nextToken: $nextToken) {
+    items {
+      id
+      username
+      email
+      firstName
+      lastName
+      birthdate
+      profileImage
+      createdAt
+      updatedAt
+      __typename
+    }
+    nextToken
+    __typename
+  }
+}

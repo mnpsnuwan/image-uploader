@@ -1,0 +1,150 @@
+<!-- src/app/components/profile/profile.component.html -->
+<div class="container-fluid main-container">
+  <div class="row justify-content-center">
+    <div class="col-md-8 col-lg-6 m-5">
+      <div class="profile-container">
+
+        <!-- Header -->
+        <div class="text-center mb-4">
+          <h2 class="h3 mb-3">User Profile</h2>
+          <p class="text-muted">Manage your account information and preferences</p>
+        </div>
+
+        <!-- Success Message -->
+        <div class="alert alert-success" *ngIf="success">
+          {{ success }}
+        </div>
+
+        <!-- Error Message -->
+        <div class="alert alert-danger" *ngIf="error">
+          {{ error }}
+        </div>
+
+        <!-- Profile Image Section -->
+        <div class="text-center mb-4">
+          <div class="profile-image-container">
+            <img
+              [src]="previewUrl || '/assets/default-avatar.png'"
+              alt="Profile Image"
+              class="profile-image mb-3"
+            >
+
+            <div class="profile-image-actions">
+              <input
+                type="file"
+                id="profileImage"
+                accept="image/*"
+                (change)="onFileSelected($event)"
+                class="d-none"
+              >
+
+              <div class="progress-wrapper m-4" *ngIf="status !== 'idle'">
+                <p>{{ getStatusLabel() }}</p>
+                <div class="progress-bar">
+                  <div class="progress-fill" [style.width.%]="progress"></div>
+                </div>
+              </div>
+
+              <label for="profileImage" class="btn btn-outline-primary btn-sm me-2">
+                Choose Image
+              </label>
+              <button
+                type="button"
+                class="btn btn-primary btn-sm me-2"
+                (click)="uploadProfileImage()"
+                [disabled]="!selectedFile || uploading"
+              >
+                <span *ngIf="uploading" class="spinner-border spinner-border-sm me-1"></span>
+                {{ uploading ? 'Uploading...' : 'Upload' }}
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline-danger btn-sm"
+                (click)="removeProfileImage()"
+                *ngIf="previewUrl"
+              >
+                Remove
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Profile Form -->
+        <form [formGroup]="profileForm" (ngSubmit)="onSubmit()">
+
+          <div class="row">
+            <!-- First Name -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="firstName" class="form-label">First Name</label>
+                <input
+                  type="text"
+                  id="firstName"
+                  class="form-control"
+                  formControlName="firstName"
+                  [class.is-invalid]="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched"
+                >
+                <div class="invalid-feedback" *ngIf="profileForm.get('firstName')?.invalid && profileForm.get('firstName')?.touched">
+                  First name is required
+                </div>
+              </div>
+            </div>
+
+            <!-- Last Name -->
+            <div class="col-md-6">
+              <div class="form-group">
+                <label for="lastName" class="form-label">Last Name</label>
+                <input
+                  type="text"
+                  id="lastName"
+                  class="form-control"
+                  formControlName="lastName"
+                  [class.is-invalid]="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched"
+                >
+                <div class="invalid-feedback" *ngIf="profileForm.get('lastName')?.invalid && profileForm.get('lastName')?.touched">
+                  Last name is required
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Email (readonly) -->
+          <div class="form-group">
+            <label for="email" class="form-label">Email</label>
+            <input
+              type="email"
+              id="email"
+              class="form-control"
+              formControlName="email"
+              readonly
+            >
+          </div>
+
+          <!-- Birthdate -->
+          <div class="form-group">
+            <label for="birthdate" class="form-label">Birth Date</label>
+            <input
+              type="date"
+              id="birthdate"
+              class="form-control"
+              formControlName="birthdate"
+            >
+          </div>
+
+          <!-- Submit Button -->
+          <div class="text-center">
+            <button
+              type="submit"
+              class="btn btn-primary btn-custom px-4"
+              [disabled]="profileForm.invalid || loading"
+            >
+              <span *ngIf="loading" class="spinner-border spinner-border-sm me-2"></span>
+              {{ loading ? 'Updating...' : 'Update Profile' }}
+            </button>
+          </div>
+        </form>
+
+      </div>
+    </div>
+  </div>
+</div>

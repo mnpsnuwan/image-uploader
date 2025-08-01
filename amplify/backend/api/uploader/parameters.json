@@ -1,0 +1,11 @@
+{
+  "AppSyncApiName": "uploader",
+  "DynamoDBBillingMode": "PAY_PER_REQUEST",
+  "DynamoDBEnableServerSideEncryption": false,
+  "AuthCognitoUserPoolId": {
+    "Fn::GetAtt": [
+      "authuploader29ba13ea",
+      "Outputs.UserPoolId"
+    ]
+  }
+}

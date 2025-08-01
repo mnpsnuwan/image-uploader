@@ -1,0 +1,161 @@
+<!-- src/app/components/dashboard/dashboard.component.html -->
+<div class="container-fluid main-container">
+
+  <!-- Header Section -->
+  <div class="row mb-4">
+    <div class="col-12">
+<!--      <div class="dashboard-header">-->
+<!--        <div class="d-flex justify-content-between align-items-center">-->
+<!--          <div>-->
+<!--            <h1 class="h2 mb-1">-->
+<!--&lt;!&ndash;              {{ getGreeting() }}{{ userProfile?.firstName ? ', ' + userProfile.firstName : '' }}!&ndash;&gt;-->
+<!--            </h1>-->
+<!--            <p class="text-muted mb-0">-->
+<!--              {{ currentTime | date:'fullDate' }} • {{ currentTime | date:'shortTime' }}-->
+<!--            </p>-->
+<!--          </div>-->
+<!--          <div class="d-flex gap-2">-->
+<!--            <a routerLink="/profile" class="btn btn-outline-primary">-->
+<!--              <i class="fas fa-user me-2"></i>Profile-->
+<!--            </a>-->
+<!--            <button class="btn btn-outline-danger" (click)="signOut()">-->
+<!--              <i class="fas fa-sign-out-alt me-2"></i>Sign Out-->
+<!--            </button>-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+    </div>
+  </div>
+
+  <!-- Stats Cards -->
+  <div class="row mb-4">
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="stat-card">
+        <div class="stat-card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h6 class="stat-card-title">Profile Completion</h6>
+              <h3 class="stat-card-value">{{ userStats.profileCompletion }}%</h3>
+            </div>
+            <div class="stat-card-icon bg-success">
+              <i class="fas fa-user-check"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="stat-card">
+        <div class="stat-card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h6 class="stat-card-title">Login Streak</h6>
+              <h3 class="stat-card-value">{{ userStats.loginStreak }}</h3>
+            </div>
+            <div class="stat-card-icon bg-warning">
+              <i class="fas fa-fire"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="stat-card">
+        <div class="stat-card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h6 class="stat-card-title">Active Days</h6>
+              <h3 class="stat-card-value">{{ userStats.activeDays }}</h3>
+            </div>
+            <div class="stat-card-icon bg-info">
+              <i class="fas fa-calendar-check"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-md-3 col-sm-6 mb-3">
+      <div class="stat-card">
+        <div class="stat-card-body">
+          <div class="d-flex justify-content-between">
+            <div>
+              <h6 class="stat-card-title">Total Sessions</h6>
+              <h3 class="stat-card-value">{{ userStats.totalSessions }}</h3>
+            </div>
+            <div class="stat-card-icon bg-primary">
+              <i class="fas fa-chart-line"></i>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Charts Section -->
+  <div class="row">
+    <!-- Bar Chart -->
+    <div class="col-lg-6 mb-4">
+      <div class="chart-container">
+        <canvas #barChart style="height: 300px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Line Chart -->
+    <div class="col-lg-6 mb-4">
+      <div class="chart-container">
+        <canvas #lineChart style="height: 300px;"></canvas>
+      </div>
+    </div>
+
+    <!-- Doughnut Chart -->
+    <div class="col-lg-6 mb-4">
+      <div class="chart-container">
+        <canvas #doughnutChart style="height: 300px;"></canvas>
+      </div>
+    </div>
+
+    <!-- User Profile Card -->
+    <div class="col-lg-6 mb-4">
+      <div class="profile-summary-card">
+        <div class="card-header">
+          <h5 class="mb-0">Profile Summary</h5>
+        </div>
+        <div class="card-body">
+          <div class="d-flex align-items-center mb-3">
+            <img
+              [src]="userProfile?.profileImage || '/assets/default-avatar.png'"
+              alt="Profile"
+              class="profile-avatar me-3"
+            >
+            <div>
+              <h6 class="mb-1">{{ userProfile?.firstName }} {{ userProfile?.lastName }}</h6>
+              <p class="text-muted mb-0">{{ userProfile?.email }}</p>
+            </div>
+          </div>
+
+          <div class="profile-info">
+            <div class="info-item" *ngIf="userProfile?.birthdate">
+<!--              <strong>Birth Date:</strong> {{ userProfile.birthdate | date:'mediumDate' }}-->
+            </div>
+            <div class="info-item">
+              <strong>Member Since:</strong> {{ currentTime | date:'MMMM yyyy' }}
+            </div>
+            <div class="info-item">
+              <strong>Last Login:</strong> {{ currentTime | date:'short' }}
+            </div>
+          </div>
+
+          <div class="mt-3">
+            <a routerLink="/profile" class="btn btn-primary btn-sm w-100">
+              Edit Profile
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>

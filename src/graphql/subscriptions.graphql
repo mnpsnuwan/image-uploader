@@ -1,0 +1,52 @@
+# this is an auto generated file. This will be overwritten
+
+subscription OnCreateUserProfile(
+  $filter: ModelSubscriptionUserProfileFilterInput
+) {
+  onCreateUserProfile(filter: $filter) {
+    id
+    username
+    email
+    firstName
+    lastName
+    birthdate
+    profileImage
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+
+subscription OnUpdateUserProfile(
+  $filter: ModelSubscriptionUserProfileFilterInput
+) {
+  onUpdateUserProfile(filter: $filter) {
+    id
+    username
+    email
+    firstName
+    lastName
+    birthdate
+    profileImage
+    createdAt
+    updatedAt
+    __typename
+  }
+}
+
+subscription OnDeleteUserProfile(
+  $filter: ModelSubscriptionUserProfileFilterInput
+) {
+  onDeleteUserProfile(filter: $filter) {
+    id
+    username
+    email
+    firstName
+    lastName
+    birthdate
+    profileImage
+    createdAt
+    updatedAt
+    __typename
+  }
+}
